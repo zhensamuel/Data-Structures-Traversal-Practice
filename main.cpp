@@ -14,6 +14,16 @@ void inOrder (Node* root) {
     inOrder (root->right);
 }
 
+void preOrder (Node* root) {
+    if (root == nullptr) {
+        return;
+    }
+
+    cout << root->data << " ";
+    preOrder (root->left);
+    preOrder (root->right);
+}
+
 int main () {
     // Build a small tree:
     //        1
@@ -29,6 +39,10 @@ int main () {
 
     cout << "Inorder Traversal: ";
     inOrder(root);   // Expected output: 4 2 5 1 3
+    cout << endl;
+
+    cout << "Pre-Order Traversal: ";
+    preOrder(root); // Expected Output: 1 2 4 5 3
     cout << endl;
 
     return 0;
