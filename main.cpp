@@ -34,6 +34,30 @@ void postOrder (Node* root) {
     cout << root->data << " ";
 }
 
+void levelOrder (Node* root){
+    if (root == nullptr) {
+        return;
+    }
+    queue <Node*> q;
+    q.push(root);
+
+    while (!q.empty()) {
+        Node* current = q.front();
+        q.pop();
+        cout << current->data << " ";
+        
+        if (current-> left !=nullptr ) {
+            q.push(current->left);
+        }
+
+        if (current->right != nullptr) {
+            q.push(current->right);
+        }
+    }
+
+    cout << "\n";
+}
+
 int main () {
     // Build a small tree:
     //        1
@@ -57,6 +81,10 @@ int main () {
 
     cout << "Post-Order Traversal: ";
     postOrder (root); // Expected Output: 4 5 2 3 1
+    cout << endl;
+
+    cout << "Level Order Traversal: ";
+    levelOrder (root);
     cout << endl;
 
     return 0;
